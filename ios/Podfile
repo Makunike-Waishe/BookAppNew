@@ -23,6 +23,10 @@ target 'BookAppNew' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
+  # 👇 Fix for Reanimated (RNWorklets missing issue)
+  pod 'RNReanimated', :path => '../node_modules/react-native-reanimated'
+  pod 'RNWorklets', :path => '../node_modules/react-native-reanimated'
+
   post_install do |installer|
     # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
     react_native_post_install(
